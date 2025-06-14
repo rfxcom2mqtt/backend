@@ -5,9 +5,9 @@ name: Node.js CI
 
 on:
     push:
-        branches: ['develop', 'feature/**']
+        branches: ['main','develop', 'feature/**']
     pull_request:
-        branches: ['develop']
+        branches: ['main','develop']
 defaults:
     run:
         working-directory: ./
