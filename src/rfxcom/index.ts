@@ -76,7 +76,7 @@ export default class Rfxcom implements IRfxcom {
   }
 
   private validRfxcomDeviceFunction(device: any, deviceFunction: any) {
-    if (rfxcom[device] === undefined) {
+    if (rfxcom[device] === undefined || typeof rfxcom[device] !== "function") {
       return false;
     }
 
@@ -229,13 +229,16 @@ export default class Rfxcom implements IRfxcom {
     // Instantiate the device class
     let device;
     if (deviceOptions) {
-      device = new rfxcom[deviceType](
+      device = new rfxcom[this.capitalize(deviceType)](
         this.rfxtrx.get(),
         payload.subtype,
         deviceOptions,
       );
     } else {
-      device = new rfxcom[deviceType](this.rfxtrx.get(), payload.subtype);
+      device = new rfxcom[this.capitalize(deviceType)](
+        this.rfxtrx.get(),
+        payload.subtype,
+      );
     }
 
     const repeat: number = transmitRepetitions ? transmitRepetitions : 1;
