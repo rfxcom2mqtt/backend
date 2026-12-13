@@ -89,6 +89,10 @@ function parseValueRef(text: string): { filename: string; key: string } | null {
   const match = /!(.*) (.*)/g.exec(text);
   if (match) {
     let filename = match[1];
+    // Reject path traversal: the secret file must live inside the data directory.
+    if (filename.includes("..") || filename.includes("/") || filename.includes("\\")) {
+      return null;
+    }
     // This is mainly for backward compatibility.
     if (!filename.endsWith(".yaml") && !filename.endsWith(".yml")) {
       filename += ".yaml";
@@ -264,6 +268,10 @@ class SettingsService {
     const match = /!(.*) (.*)/g.exec(text);
     if (match) {
       let filename = match[1];
+      // Reject path traversal: the secret file must live inside the data directory.
+      if (filename.includes("..") || filename.includes("/") || filename.includes("\\")) {
+        return null;
+      }
       // This is mainly for backward compatibility.
       if (!filename.endsWith(".yaml") && !filename.endsWith(".yml")) {
         filename += ".yaml";

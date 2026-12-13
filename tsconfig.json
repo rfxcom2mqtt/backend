@@ -9,6 +9,8 @@
     // Necessary to support yarn portals with the node-modules linker, used by yarn link (berry)
     "preserveSymlinks": true,
     "resolveJsonModule": true,
+    // skip type-checking of third-party declaration files (e.g. engine.io 6.x types)
+    "skipLibCheck": true,
     "noImplicitAny": false,
     "noImplicitThis": true,
     "esModuleInterop":true,

@@ -7,7 +7,7 @@
     "description": "RFXCOM to MQTT bridge",
     "main": "src/index.ts",
     "engines": {
-        "node": "^18 || ^20 || ^21"
+        "node": "^20 || ^22 || ^24"
     },
     "dependencies": {
         "@rfxcom2mqtt/frontend": "0.2.1",
@@ -21,15 +21,15 @@
         "js-yaml": "^4.1.0",
         "mqtt": "^5.5.3",
         "node-config-yaml": "^0.1.4",
-        "node-cron": "^3.0.2",
+        "node-cron": "^4.6.0",
         "object-assign-deep": "^0.4.0",
         "rfxcom": "^2.6.0",
-        "rimraf": "^5.0.5",
+        "rimraf": "^6.1.5",
         "semver": "^7.5.4",
         "shelljs": "^0.8.5",
         "socket.io": "^4.7.5",
         "source-map-support": "^0.5.21",
-        "uuid": "^9.0.1",
+        "uuid": "^14.0.3",
         "winston": "^3.13.0",
         "winston-transport": "^4.7.0",
         "y18n": "^4.0.1"
