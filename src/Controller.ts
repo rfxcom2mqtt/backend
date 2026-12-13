@@ -237,6 +237,13 @@ export default class Controller implements MqttEventListener {
     const json = JSON.stringify(evt, null, 2);
     const payload = JSON.parse(json);
 
+    // Convert batteryLevel from RFXCOM raw 4-bit value (0-9) to percentage (0-100%)
+    // Formula: percentage = (raw_value + 1) * 10
+    if (payload.batteryLevel !== undefined) {
+      payload.batteryLevel = (payload.batteryLevel + 1) * 10;
+    }
+    const updatedJson = JSON.stringify(payload);
+
     if (payload.unitCode !== undefined && !payload.group) {
       topicEntity += "/" + payload.unitCode;
     }
@@ -254,14 +261,14 @@ export default class Controller implements MqttEventListener {
       // topicEntity += "/" + payload.unitCode;
       this.mqttClient?.publish(
         this.mqttClient.topics.devices + "/" + topicEntity,
-        json,
+        updatedJson,
         (error: any) => {},
       );
     }
 
     this.mqttClient?.publish(
       this.mqttClient.topics.devices + "/" + topicEntity,
-      json,
+      updatedJson,
       (error: any) => {},
     );
 
