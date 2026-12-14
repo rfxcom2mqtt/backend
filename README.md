@@ -156,7 +156,7 @@ build multi Arch image
 
 ```
 docker buildx build \ 
---platform linux/amd64,linux/arm/v7 \
+--platform linux/amd64,linux/arm64 \
 --push \
 -t rfxcom2mqtt/rfxcom2mqtt .
 ```
