@@ -17,6 +17,9 @@ env:
 jobs:
     build:
         runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                node-version: [20, 22, 24]
         steps:
             - name: 📥 Checkout Repository
               uses: actions/checkout@v4
@@ -25,17 +28,17 @@ jobs:
                   fetch-depth: 0
 
             - name: 📦 Install pnpm
-              uses: pnpm/action-setup@v2
+              uses: pnpm/action-setup@v4
               with:
-                  version: 8
+                  version: 9
                   run_install: true
 
-            - name: 🚀 Use Node.js
-              uses: actions/setup-node@v3
+            - name: 🚀 Use Node.js ${{ matrix.node-version }}
+              uses: actions/setup-node@v4
               with:
-                  node-version: 24
+                  node-version: ${{ matrix.node-version }}
                   cache: pnpm
-                  cache-dependency-path: './package-lock.json'
+                  cache-dependency-path: './pnpm-lock.yaml'
 
             - name: 🛠️ Install Dependencies
               run: pnpm install --frozen-lockfile
