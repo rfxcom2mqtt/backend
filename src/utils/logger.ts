@@ -43,7 +43,7 @@ const winstonToLevel = (level: WinstonLogLevel): LogLevel =>
  */
 export class LogEventTransport extends Transport {
   private logEventListener: LogEventListener;
-  
+
   /**
    * Creates a new LogEventTransport
    * @param logEventListener The listener to forward logs to
@@ -83,7 +83,7 @@ export class Logger {
   constructor(name: string) {
     this.name = name;
     this.transportsToUse = [new transports.Console()];
-    
+
     this.logger = createLogger({
       transports: this.transportsToUse,
       format: format.combine(
@@ -111,7 +111,7 @@ export class Logger {
    */
   setLevel(level: LogLevel): void {
     const winstonLevel = logToWinstonLevel(level);
-    this.logger.transports.forEach(transport => {
+    this.logger.transports.forEach((transport) => {
       transport.level = winstonLevel;
     });
   }
@@ -131,9 +131,9 @@ export class Logger {
   warn(message: string): void {
     // winston.config.syslog.levels doesn't have warn, but is required for syslog.
     // Use warning method for compatibility with tests
-    if (typeof this.logger.warning === 'function') {
+    if (typeof this.logger.warning === "function") {
       this.logger.warning(message);
-    } else if (typeof this.logger.warn === 'function') {
+    } else if (typeof this.logger.warn === "function") {
       this.logger.warn(message);
     }
   }
@@ -185,7 +185,7 @@ class LoggerFactory {
    */
   setLevel(level: LogLevel): void {
     // Use Array.from to convert Map values to an array for compatibility
-    Array.from(this.loggers.values()).forEach(logger => {
+    Array.from(this.loggers.values()).forEach((logger) => {
       logger.setLevel(level);
     });
   }
@@ -203,17 +203,17 @@ class LoggerFactory {
 
     // Check if logger already exists
     let logger = this.loggers.get(name);
-    
+
     // Create new logger if it doesn't exist
     if (!logger) {
       logger = new Logger(name);
       this.loggers.set(name, logger);
-      
+
       if (this.default) {
         this.default.debug(`Created new logger: ${name}`);
       }
     }
-    
+
     return logger;
   }
 

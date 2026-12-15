@@ -12,7 +12,7 @@ export default class Discovery implements MqttEventListener {
   protected baseTopic: string;
   homeassistant: HomeassistantDiscovery;
   bridge: BridgeDiscovery;
-  
+
   // Getter for testing purposes
   getBaseTopic(): string {
     return this.baseTopic;

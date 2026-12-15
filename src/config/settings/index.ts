@@ -99,7 +99,11 @@ function parseValueRef(text: string): { filename: string; key: string } | null {
   if (match) {
     let filename = match[1];
     // Reject path traversal: the secret file must live inside the data directory.
-    if (filename.includes("..") || filename.includes("/") || filename.includes("\\")) {
+    if (
+      filename.includes("..") ||
+      filename.includes("/") ||
+      filename.includes("\\")
+    ) {
       return null;
     }
     // This is mainly for backward compatibility.
@@ -282,7 +286,11 @@ class SettingsService {
     if (match) {
       let filename = match[1];
       // Reject path traversal: the secret file must live inside the data directory.
-      if (filename.includes("..") || filename.includes("/") || filename.includes("\\")) {
+      if (
+        filename.includes("..") ||
+        filename.includes("/") ||
+        filename.includes("\\")
+      ) {
         return null;
       }
       // This is mainly for backward compatibility.
@@ -349,8 +357,8 @@ class DataPath {
 
   constructor() {
     // Check if config directory exists in current directory
-    if (fs.existsSync(path.join(process.cwd(), 'config'))) {
-      this.dataPath = path.join(process.cwd(), 'config/');
+    if (fs.existsSync(path.join(process.cwd(), "config"))) {
+      this.dataPath = path.join(process.cwd(), "config/");
     } else {
       this.dataPath = process.env.RFXCOM2MQTT_DATA ?? "/app/data/";
     }

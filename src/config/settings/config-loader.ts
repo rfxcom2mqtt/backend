@@ -9,12 +9,12 @@ export default {
   load: (file: string): KeyValue => {
     try {
       const content = fs.readFileSync(file, "utf8");
-      return yaml.load(content) as KeyValue || {};
+      return (yaml.load(content) as KeyValue) || {};
     } catch (error: any) {
       if (error.name === "YAMLException") {
         error.file = file;
       }
       throw error;
     }
-  }
+  },
 };

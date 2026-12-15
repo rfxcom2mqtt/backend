@@ -7,7 +7,7 @@
     "description": "RFXCOM to MQTT bridge",
     "main": "src/index.ts",
     "engines": {
-        "node": "^20 || ^22 || ^24"
+        "node": "^26"
     },
     "dependencies": {
         "@rfxcom2mqtt/frontend": "0.2.1",

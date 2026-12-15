@@ -29,7 +29,7 @@ describe("AbstractDiscovery", () => {
     // Create mock MQTT client
     mockMqtt = {
       publish: jest.fn((topic, payload, callback, options, prefix) => {
-        if (typeof callback === 'function') callback(null);
+        if (typeof callback === "function") callback(null);
       }),
       topics: {
         base: "rfxcom2mqtt",
@@ -129,7 +129,7 @@ describe("AbstractDiscovery", () => {
     it("should handle errors in the callback", () => {
       // Arrange
       mockMqtt.publish = jest.fn((topic, payload, callback) => {
-        if (typeof callback === 'function') callback(new Error("Test error"));
+        if (typeof callback === "function") callback(new Error("Test error"));
       });
 
       // Act & Assert - should not throw

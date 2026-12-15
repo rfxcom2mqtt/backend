@@ -12,28 +12,28 @@ export default class AbstractDiscovery {
   protected topicDevice: string;
   protected baseTopic: string;
   protected discoveryOrigin: { name: string; sw: string; url: string };
-  
+
   // Getters for testing purposes
   getMqtt(): IMqtt {
     return this.mqtt;
   }
-  
+
   getRfxtrx(): IRfxcom {
     return this.rfxtrx;
   }
-  
+
   getTopicWill(): string {
     return this.topicWill;
   }
-  
+
   getTopicDevice(): string {
     return this.topicDevice;
   }
-  
+
   getBaseTopic(): string {
     return this.baseTopic;
   }
-  
+
   getDiscoveryOrigin(): { name: string; sw: string; url: string } {
     return this.discoveryOrigin;
   }

@@ -1,7 +1,12 @@
 import { jest } from "@jest/globals";
 import HomeassistantDiscovery from "../../../adapters/discovery/HomeassistantDiscovery";
 import { settingsService } from "../../../config/settings";
-import { DeviceState, DeviceStateStore, DeviceSwitch, DeviceBinarySensor } from "../../../core/models";
+import {
+  DeviceState,
+  DeviceStateStore,
+  DeviceSwitch,
+  DeviceBinarySensor,
+} from "../../../core/models";
 import { logger } from "../../../utils/logger";
 
 // Mock dependencies
@@ -54,7 +59,7 @@ describe("HomeassistantDiscovery", () => {
     // Create mock MQTT client
     mockMqtt = {
       publish: jest.fn((topic, payload, callback, options, prefix) => {
-        if (typeof callback === 'function') callback(null);
+        if (typeof callback === "function") callback(null);
       }),
       topics: {
         base: "rfxcom2mqtt",
@@ -416,7 +421,7 @@ describe("HomeassistantDiscovery", () => {
         "Original Switch",
         1,
         "On",
-        "Off"
+        "Off",
       );
       deviceJson.addSwitch(switchObj);
 
@@ -426,7 +431,7 @@ describe("HomeassistantDiscovery", () => {
         "Motion",
         "Motion sensor",
         "motion",
-        "motion"
+        "motion",
       );
       deviceJson.addBinarySensor(binarySensor);
 

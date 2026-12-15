@@ -42,7 +42,7 @@ describe("BridgeDiscovery", () => {
     // Create mock MQTT client
     mockMqtt = {
       publish: jest.fn((topic, payload, callback, options, prefix) => {
-        if (typeof callback === 'function') callback(null);
+        if (typeof callback === "function") callback(null);
       }),
       topics: {
         base: "rfxcom2mqtt",

@@ -312,7 +312,7 @@ export default class MockRfxcom implements IRfxcom {
     deviceConf?: SettingDevice,
   ) {
     logger.info(`Mock command received: ${deviceType} - ${entityName}`);
-    
+
     // Log the payload for debugging
     if (typeof payload === "string") {
       try {
@@ -324,7 +324,7 @@ export default class MockRfxcom implements IRfxcom {
     } else {
       logger.debug(`Command payload: ${JSON.stringify(payload)}`);
     }
-    
+
     // Log device config if available
     if (deviceConf) {
       logger.debug(`Device config: ${JSON.stringify(deviceConf)}`);
@@ -355,41 +355,43 @@ export default class MockRfxcom implements IRfxcom {
     if (payload.type === "lighting2") {
       const lighting2Payload = payload as Lighting2Event;
       return (
-        lighting2Payload.commandNumber === 3 ||  // Group On
-        lighting2Payload.commandNumber === 4     // Group Off
+        lighting2Payload.commandNumber === 3 || // Group On
+        lighting2Payload.commandNumber === 4 // Group Off
       );
     }
     if (payload.type === "lighting1") {
       const lighting1Payload = payload as Lighting1Event;
       return (
-        lighting1Payload.commandNumber === 5 ||  // Group On
-        lighting1Payload.commandNumber === 6     // Group Off
+        lighting1Payload.commandNumber === 5 || // Group On
+        lighting1Payload.commandNumber === 6 // Group Off
       );
     }
     if (payload.type === "lighting5") {
       const lighting5Payload = payload as Lighting5Event;
       return (
-        lighting5Payload.commandNumber === 3 ||  // Group On
-        lighting5Payload.commandNumber === 4     // Group Off
+        lighting5Payload.commandNumber === 3 || // Group On
+        lighting5Payload.commandNumber === 4 // Group Off
       );
     }
     if (payload.type === "lighting6") {
       const lighting6Payload = payload as Lighting6Event;
       return (
-        lighting6Payload.commandNumber === 2 ||  // Group On
-        lighting6Payload.commandNumber === 3     // Group Off
+        lighting6Payload.commandNumber === 2 || // Group On
+        lighting6Payload.commandNumber === 3 // Group Off
       );
     }
     if (payload.type === "blinds1") {
       const blinds1Payload = payload as Blinds1Event;
       return (
-        blinds1Payload.commandNumber === 7       // Group commands for blinds
+        blinds1Payload.commandNumber === 7 // Group commands for blinds
       );
     }
     if (payload.type === "security1") {
       const security1Payload = payload as Security1Event;
       // Some security1 devices support group commands
-      return security1Payload.deviceStatus?.toLowerCase().includes("group") || false;
+      return (
+        security1Payload.deviceStatus?.toLowerCase().includes("group") || false
+      );
     }
     if (payload.type === "chime") {
       const chimePayload = payload as ChimeEvent;
@@ -412,10 +414,10 @@ export default class MockRfxcom implements IRfxcom {
   getSubType(type: string, subType: string): string {
     logger.debug(`Mock get subtype: ${type}.${subType}`);
     let returnValue = "";
-    
+
     // Convert type to lowercase for case-insensitive comparison
     const typeLower = type.toLowerCase();
-    
+
     if (rfxcom.packetNames[typeLower] !== undefined) {
       if (rfxcom[type] !== undefined) {
         // Use Object.keys to iterate over the object properties
