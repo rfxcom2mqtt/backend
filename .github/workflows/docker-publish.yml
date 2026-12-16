@@ -2,61 +2,48 @@ name: Docker
 
 on:
   push:
-    branches:
-      - 'latest'
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 env:
   PLATFORMS: 'linux/amd64,linux/arm64'
   TARGET_IMAGE: 'rfxcom2mqtt/rfxcom2mqtt'
-  
+
 jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - 
-        name: "Set environmental variables"
-        run: |
-          echo "TARGET_IMAGE=rfxcom2mqtt/rfxcom2mqtt" >> "$GITHUB_ENV"
-          echo "PLATFORMS=${PLATFORMS}" >> "$GITHUB_ENV"
-      -  
-        name: Check value
-        id: target
-        run: |
-          echo "${{ env.TARGET_IMAGE }}" 
-          echo "${{ env.PLATFORMS }}" 
-      -
-        name: Checkout
+      - name: Checkout
         uses: actions/checkout@v4
-      - 
-        name: Docker meta
+
+      - name: Docker meta
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images:  "${{ env.TARGET_IMAGE }}"
+          images: "${{ env.TARGET_IMAGE }}"
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=raw,value=dev,event=develop
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+            type=raw,value=dev,enable=${{ github.ref == 'refs/heads/develop' }}
+            type=semver,pattern={{version}}
+            type=semver,pattern=major.minor
+            type=semver,pattern=major
+            type=sha
 
-      -
-        name: Set up QEMU
+      - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
-      - 
-        name: Set up Docker Buildx
+      - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-      -
-        name: Login to DockerHub
+      - name: Login to DockerHub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-      -
-        name: Build and push
+      - name: Build and push
         uses: docker/build-push-action@v6
         with:
           context: .
-          platforms: ${{env.PLATFORMS}}
+          platforms: ${{ env.PLATFORMS }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          
