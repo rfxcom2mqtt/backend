@@ -147,14 +147,14 @@ export default class Server {
     };
 
     if (!settingsService.get().frontend.host) {
-      (this.serverProcess = this.server.listen(
+      ((this.serverProcess = this.server.listen(
         settingsService.get().frontend.port,
       )),
         () => {
           logger.info(
             `Started frontend on port ${settingsService.get().frontend.port}`,
           );
-        };
+        });
     } else if (settingsService.get().frontend.host.startsWith("/")) {
       this.serverProcess = this.server.listen(
         settingsService.get().frontend.host,
