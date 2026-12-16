@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, Request, Response } from "express";
 import expressStaticGzip from "express-static-gzip";
 import fs from "fs";
 import path from "path";
@@ -49,6 +49,32 @@ export default class Frontend {
         orderPreference: ["br", "gz"],
       });
       this.pathStatic = frontend.getPath();
+
+      // Serve index.html with root-relative asset URLs made relative so the app
+      // loads correctly when hosted behind a reverse proxy at a sub-path
+      // (API_BASE_PATH). The proxy strips the prefix before reaching this
+      // server, so relative URLs such as "config.js" resolve to /rfxcom/config.js
+      // from the browser and back to /config.js here.
+      const basePath = ProxyConfig.getBasePath().replace(/^\/+|\/+$/g, "");
+      const indexPath = path.join(frontend.getPath(), "index.html");
+      const routes = ["/"];
+      if (basePath) {
+        routes.push(`/${basePath}`, `/${basePath}/`);
+      }
+      const serveIndex = (_req: Request, res: Response): void => {
+        let html = fs.readFileSync(indexPath, "utf8");
+        if (basePath) {
+          // Convert root-relative asset refs (/config.js, /assets/…) to relative
+          // (config.js, assets/…) so they resolve under the mounted sub-path.
+          html = html
+            .replace(/src="\//g, 'src="')
+            .replace(/href="\//g, 'href="');
+        }
+        res.type("text/html").send(html);
+      };
+      for (const route of routes) {
+        this.router.get(route, serveIndex);
+      }
     }
     this.router.use(staticFrontend);
 

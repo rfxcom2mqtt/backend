@@ -10,7 +10,7 @@
         "node": "^26"
     },
     "dependencies": {
-        "@rfxcom2mqtt/frontend": "0.2.2-b1",
+        "@rfxcom2mqtt/frontend": "0.2.2-b2",
         "@types/express": "^4.17.21",
         "cookie-parser": "^1.4.7",
         "dotenv": "^16.4.7",

@@ -19,6 +19,7 @@ jest.mock("path", () => ({
 jest.mock("express", () => ({
   Router: jest.fn().mockReturnValue({
     use: jest.fn(),
+    get: jest.fn(),
   }),
 }));
 
@@ -128,7 +129,7 @@ describe("Frontend", () => {
 
       // Assert
       expect(config).toBe(
-        "window.config = { basePath: '/api', publicPath: '', wsNamespace: '/socket',};",
+        'window.config = {"basePath":"/api","publicPath":"","wsNamespace":"/socket"};',
       );
     });
 
@@ -142,7 +143,7 @@ describe("Frontend", () => {
 
       // Assert
       expect(config).toBe(
-        "window.config = { basePath: '/api', publicPath: 'https://example.com', wsNamespace: '/socket',};",
+        'window.config = {"basePath":"/api","publicPath":"https://example.com","wsNamespace":"/socket"};',
       );
     });
   });
