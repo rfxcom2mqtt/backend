@@ -222,6 +222,12 @@ importers:
       jest:
         specifier: ^30.0.0
         version: 30.0.0(@types/node@20.17.19)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@types/node@20.17.19)(typescript@5.7.3))
+      jest-environment-node:
+        specifier: ^30.0.0
+        version: 30.0.0
+      jest-mock:
+        specifier: ^30.0.0
+        version: 30.0.0
       mqtt-packet:
         specifier: ^9.0.2
         version: 9.0.2
