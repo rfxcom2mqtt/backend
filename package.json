@@ -47,7 +47,7 @@
         "test:cov": "jest --coverage"
     },
     "devDependencies": {
-        "@types/express-serve-static-core": "^5.0.6",
+        "@types/express-serve-static-core": "^4.17.33",
         "@types/jest": "^29.5.14",
         "@types/node": "^20.12.7",
         "@types/node-cron": "^3.0.11",
