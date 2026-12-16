@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import Controller from "../../core/Controller";
+import Controller, { ExitCallback } from "../../core/Controller";
 import { getMqttInstance } from "../../adapters/mqtt";
 import { getRfxcomInstance } from "../../adapters/rfxcom";
 import { settingsService } from "../../config/settings";
@@ -37,7 +37,7 @@ jest.mock("../../application");
 
 describe("RFXCOM to MQTT End-to-End Flow", () => {
   let controller: Controller;
-  let exitCallback: jest.Mock;
+  let exitCallback: ExitCallback;
   let mqttClient: MockMqtt;
   let rfxcomInstance: MockRfxcom;
   let statusHandler: any;
