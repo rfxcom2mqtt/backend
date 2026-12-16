@@ -7,7 +7,7 @@
     "description": "RFXCOM to MQTT bridge",
     "main": "src/index.ts",
     "engines": {
-        "node": "^24"
+        "node": "^26"
     },
     "dependencies": {
         "@rfxcom2mqtt/frontend": "0.2.2-b1",
@@ -52,10 +52,9 @@
         "@types/node": "^20.17.19",
         "@types/node-cron": "^3.0.11",
         "@types/object-assign-deep": "^0.4.3",
-        "@typescript-eslint/eslint-plugin": "^8.34.0",
-        "@typescript-eslint/parser": "^8.34.0",
-        "eslint": "^9.21.0",
-        "eslint-plugin-import": "^2.31.0",
+        "@typescript-eslint/eslint-plugin": "^8.76.0",
+        "@typescript-eslint/parser": "^8.76.0",
+        "eslint": "^10.17.0",
         "eslint-plugin-n": "^17.15.1",
         "eslint-plugin-prettier": "^5.2.3",
         "fast-deep-equal": "^3.1.3",
@@ -64,7 +63,7 @@
         "jest-mock": "^30.0.0",
         "mqtt-packet": "^9.0.2",
         "nth-check": "^2.1.1",
-        "prettier": "^3.5.2",
+        "prettier": "^3.10.3",
         "ts-jest": "^29.3.4",
         "ts-node": "^10.9.2",
         "typescript": "^5.7.3"
