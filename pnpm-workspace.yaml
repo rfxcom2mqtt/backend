@@ -1,0 +1,12 @@
+packages:
+  - '.'
+allowBuilds:
+  '@parcel/watcher': true
+  '@serialport/bindings-cpp': true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@rfxcom2mqtt/frontend@0.2.2-b1'
+  - electron-to-chromium@1.5.509
+  - react-router-dom@7.18.8
+  - react-router@7.18.8
+  - ws@8.23.3

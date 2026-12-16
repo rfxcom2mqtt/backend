@@ -58,15 +58,14 @@ export default class Frontend {
   }
 
   getFrontEndConfig() {
-    return (
-      "window.config = { basePath: '" +
-      ProxyConfig.getBasePath() +
-      "', publicPath: '" +
-      (process.env.API_PUBLIC_URL ? process.env.API_PUBLIC_URL : "") +
-      "', wsNamespace: '" +
-      ProxyConfig.getSocketNamespace() +
-      "',};"
-    );
+    // JSON.stringify keeps the config valid JS even if an env var contains
+    // quotes, backslashes or newlines (raw string concatenation above could
+    // break config.js and/or inject script).
+    return `window.config = ${JSON.stringify({
+      basePath: ProxyConfig.getBasePath(),
+      publicPath: process.env.API_PUBLIC_URL ?? "",
+      wsNamespace: ProxyConfig.getSocketNamespace(),
+    })};`;
   }
 
   listPublicFiles(directoryPath: string) {

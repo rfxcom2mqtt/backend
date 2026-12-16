@@ -2,6 +2,7 @@ import cookieParser from "cookie-parser";
 import express, { Request, Response, NextFunction } from "express";
 import * as core from "express-serve-static-core";
 import fs from "fs";
+import path from "path";
 import { StatusCodes } from "http-status-codes";
 import Discovery from "../adapters/discovery";
 import { settingsService } from "../config/settings";
@@ -106,7 +107,7 @@ export default class Server {
     this.server.set("views", this.frontend.getPath());
     // Serve front-end content
     this.server.get("^/api", (req, res) => {
-      res.sendFile("index.html", { root: this.frontend.getPath() });
+      res.sendFile(path.join(this.frontend.getPath(), "index.html"));
     });
     this.server.use(
       "/api",
