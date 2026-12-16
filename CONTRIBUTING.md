@@ -43,14 +43,14 @@ If you want to contribute to the rfxcom2mqtt project, please follow these steps:
 
 2. Install the required dependencies
    ```bash
-   npm install
-   npm install -g typescript
-   npm install -g ts-node
+   pnpm install
+   pnpm install -g typescript
+   pnpm install -g ts-node
    ```
 
 3. Run the project in development mode
    ```bash
-   npm run dev
+   pnpm run dev
    ```
 
 ## Testing
@@ -58,13 +58,13 @@ If you want to contribute to the rfxcom2mqtt project, please follow these steps:
 Before submitting a pull request, make sure your changes pass all tests:
 
 ```bash
-npm test
+pnpm test
 ```
 
 For more detailed test coverage:
 
 ```bash
-npm run test:coverage
+pnpm run test:coverage
 ```
 
 ## Reporting Issues

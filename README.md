@@ -230,10 +230,10 @@ Other main dependencies:
 ``` Node
 nvm install 18.18
 nvm use 18.18
-npm install
+pnpm install
 
-npm install -g typescript
-npm install -g ts-node
+pnpm install -g typescript
+pnpm install -g ts-node
 
 ts-node .\src\index.ts
 ```

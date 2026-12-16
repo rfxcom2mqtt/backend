@@ -64,7 +64,7 @@ async function build(reason) {
     }
 
     exec(
-      "npm run build",
+      "pnpm run build",
       { env, cwd: __dirname },
       async (err, stdout, stderr) => {
         if (err) {
