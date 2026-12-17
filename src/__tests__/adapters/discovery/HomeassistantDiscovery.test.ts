@@ -179,6 +179,26 @@ describe("HomeassistantDiscovery", () => {
       expect(mockState.set).toHaveBeenCalled();
     });
 
+    it("should store a defined entityId when entity is not yet known", () => {
+      // Arrange
+      mockState.getByDeviceIdAndUnitCode.mockReturnValueOnce({});
+      const data = {
+        topic: "rfxcom2mqtt/cmd/lighting2/0/0x01809000/1",
+        message: "off",
+      };
+
+      // Act
+      discovery.onMQTTMessage(data);
+
+      // Assert
+      const [entityId, state] = mockState.set.mock.calls[0];
+      expect(entityId).toBeDefined();
+      expect(entityId).not.toBe("undefined");
+      expect(state.entityId).toBe(entityId);
+      expect(state.id).toBe("0x01809000");
+      expect(state.unitCode).toBe("1");
+    });
+
     it("should process lighting2 off command messages", () => {
       // Arrange
       const data = {

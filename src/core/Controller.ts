@@ -439,6 +439,9 @@ export default class Controller implements MqttEventListener {
         device: false,
         payload: this.bridgeInfo,
       });
+      // Publish discovery for all known devices so they appear in Home Assistant
+      // even when no RFXCOM event is received (restart, UI control, etc.)
+      this.discovery?.homeassistant.publishAllKnownDevicesDiscovery();
     }
   }
 

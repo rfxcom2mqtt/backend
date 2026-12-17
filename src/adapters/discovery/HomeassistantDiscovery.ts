@@ -74,6 +74,16 @@ export default class HomeassistantDiscovery extends AbstractDiscovery {
     // get from save state
     const entityState = this.state.getByDeviceIdAndUnitCode(id, unitCode);
     logger.info("entity  " + JSON.stringify(entityState));
+
+    // Entity not known yet: build a minimal state so it can be stored
+    // and found again on the next command for the same device/unit
+    if (!entityState.entityId) {
+      entityState.id = id;
+      entityState.unitCode = "" + unitCode;
+      entityState.entityId =
+        deviceType + "_" + id.replace("0x", "") + "_" + unitCode;
+    }
+
     entityState.type = deviceType;
     this.updateEntityStateFromValue(entityState, value);
     this.rfxtrx.sendCommand(
@@ -215,6 +225,18 @@ export default class HomeassistantDiscovery extends AbstractDiscovery {
 
     this.deviceStore.set(payload.id, deviceJson.state);
     this.publishDiscoveryDeviceToMqtt(deviceJson, bridgeName);
+  }
+
+  /**
+   * Publish Home Assistant discovery for every device already known in the store.
+   * Ensures devices are discovered even when no RFXCOM event is received
+   * (e.g. after a restart or when devices are only controlled via the UI).
+   */
+  publishAllKnownDevicesDiscovery() {
+    const devices = this.deviceStore.getAll();
+    for (const id in devices) {
+      this.publishDiscoveryToMQTT(devices[id]);
+    }
   }
 
   publishDiscoveryDeviceToMqtt(
