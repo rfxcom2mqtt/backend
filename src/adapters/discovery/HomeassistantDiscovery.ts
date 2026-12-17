@@ -52,6 +52,7 @@ export default class HomeassistantDiscovery extends AbstractDiscovery {
     const dn = data.topic.split("/");
     const deviceType = dn[2];
     // Topic structure: <base>/cmd/<type>/<subtype>/<id>[/<unit>]
+    const subType = dn[3];
     const id = dn[4];
     const unitCode =
       dn[5] !== undefined && dn[5] !== "set" && dn[5].length > 0
@@ -77,7 +78,7 @@ export default class HomeassistantDiscovery extends AbstractDiscovery {
     this.updateEntityStateFromValue(entityState, value);
     this.rfxtrx.sendCommand(
       deviceType,
-      id,
+      subType,
       entityState.rfxFunction,
       `${id}/${unitCode}`,
     );

@@ -171,7 +171,7 @@ describe("HomeassistantDiscovery", () => {
       );
       expect(mockRfxtrx.sendCommand).toHaveBeenCalledWith(
         "lighting2",
-        "0x123456",
+        "0",
         "switchOn",
         "0x123456/1",
       );
@@ -192,7 +192,7 @@ describe("HomeassistantDiscovery", () => {
       // Assert
       expect(mockRfxtrx.sendCommand).toHaveBeenCalledWith(
         "lighting2",
-        "0x123456",
+        "0",
         "switchOff",
         "0x123456/1",
       );
@@ -211,7 +211,7 @@ describe("HomeassistantDiscovery", () => {
       // Assert
       expect(mockRfxtrx.sendCommand).toHaveBeenCalledWith(
         "lighting2",
-        "0x123456",
+        "0",
         "switchOn",
         "0x123456/1",
       );
@@ -230,7 +230,7 @@ describe("HomeassistantDiscovery", () => {
       // Assert
       expect(mockRfxtrx.sendCommand).toHaveBeenCalledWith(
         "lighting2",
-        "0x123456",
+        "0",
         "setLevel",
         "0x123456/1",
       );
