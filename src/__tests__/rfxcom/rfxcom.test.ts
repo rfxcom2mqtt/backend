@@ -282,7 +282,7 @@ describe("Rfxcom", () => {
 
         // Assert
         const rfxcomLib = require("rfxcom");
-        expect(rfxcomLib.Rfy).toHaveBeenCalledWith(mockRfxtrx.get(), "RFY", {
+        expect(rfxcomLib.Rfy).toHaveBeenCalledWith(mockRfxtrx, "RFY", {
           venetianBlindsMode: "EU",
         });
         expect(rfxcomLib.doCommandMock).toHaveBeenCalledWith(

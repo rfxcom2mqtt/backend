@@ -154,7 +154,7 @@ describe("HomeassistantDiscovery", () => {
     it("should process lighting2 command messages", () => {
       // Arrange
       const data = {
-        topic: "rfxcom2mqtt/cmd/lighting2/0x123456/1",
+        topic: "rfxcom2mqtt/cmd/lighting2/0/0x123456/1",
         message: "on",
       };
 
@@ -182,7 +182,7 @@ describe("HomeassistantDiscovery", () => {
     it("should process lighting2 off command messages", () => {
       // Arrange
       const data = {
-        topic: "rfxcom2mqtt/cmd/lighting2/0x123456/1",
+        topic: "rfxcom2mqtt/cmd/lighting2/0/0x123456/1",
         message: "off",
       };
 
@@ -201,7 +201,7 @@ describe("HomeassistantDiscovery", () => {
     it("should process lighting2 group command messages", () => {
       // Arrange
       const data = {
-        topic: "rfxcom2mqtt/cmd/lighting2/0x123456/1",
+        topic: "rfxcom2mqtt/cmd/lighting2/0/0x123456/1",
         message: "group on",
       };
 
@@ -220,7 +220,7 @@ describe("HomeassistantDiscovery", () => {
     it("should process lighting2 level command messages", () => {
       // Arrange
       const data = {
-        topic: "rfxcom2mqtt/cmd/lighting2/0x123456/1",
+        topic: "rfxcom2mqtt/cmd/lighting2/0/0x123456/1",
         message: "level 5",
       };
 

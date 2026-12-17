@@ -51,10 +51,11 @@ export default class HomeassistantDiscovery extends AbstractDiscovery {
     logger.info(`Mqtt cmd from discovery :${data.topic} ${value}`);
     const dn = data.topic.split("/");
     const deviceType = dn[2];
-    const id = dn[3];
+    // Topic structure: <base>/cmd/<type>/<subtype>/<id>[/<unit>]
+    const id = dn[4];
     const unitCode =
-      dn[4] !== undefined && dn[4] !== "set" && dn[4].length > 0
-        ? parseInt(dn[4])
+      dn[5] !== undefined && dn[5] !== "set" && dn[5].length > 0
+        ? parseInt(dn[5])
         : 1;
     let entityName = id;
     let entityTopic = id;

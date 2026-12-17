@@ -411,7 +411,7 @@ export default class Rfxcom implements IRfxcom {
           "RFY";
 
         // Create RFY device
-        const rfy = new rfxcom.Rfy(this.rfxtrx.get(), subtype, {
+        const rfy = new rfxcom.Rfy(this.rfxtrx, subtype, {
           venetianBlindsMode: blindsMode,
         });
 
@@ -460,7 +460,7 @@ export default class Rfxcom implements IRfxcom {
       }
 
       // Create Blinds1 device
-      const blinds = new rfxcom.Blinds1(this.rfxtrx.get(), subtype);
+      const blinds = new rfxcom.Blinds1(this.rfxtrx, subtype);
 
       // Get device ID from config or entity name
       const deviceId = deviceConf?.id || entityName;
@@ -522,7 +522,7 @@ export default class Rfxcom implements IRfxcom {
       }
 
       // Create Lighting5 device
-      const lighting5 = new rfxcom.Lighting5(this.rfxtrx.get(), subtype);
+      const lighting5 = new rfxcom.Lighting5(this.rfxtrx, subtype);
 
       // Get device ID from config or entity name
       const deviceId = deviceConf?.id || entityName;
@@ -648,13 +648,9 @@ export default class Rfxcom implements IRfxcom {
       // Instantiate the device class
       let device;
       if (deviceOptions) {
-        device = new rfxcom[deviceType](
-          this.rfxtrx.get(),
-          subtype,
-          deviceOptions,
-        );
+        device = new rfxcom[deviceType](this.rfxtrx, subtype, deviceOptions);
       } else {
-        device = new rfxcom[deviceType](this.rfxtrx.get(), subtype);
+        device = new rfxcom[deviceType](this.rfxtrx, subtype);
       }
 
       const repeat: number = transmitRepetitions ? transmitRepetitions : 1;
@@ -758,7 +754,7 @@ export default class Rfxcom implements IRfxcom {
       );
       const subType = this.getSubType(deviceType, subTypeValue);
       const device = new rfxcom[this.capitalize(deviceType)](
-        this.rfxtrx.get(),
+        this.rfxtrx,
         subType,
       );
       device[command](entityName);
