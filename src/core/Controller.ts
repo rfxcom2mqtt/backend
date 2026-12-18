@@ -80,7 +80,9 @@ export default class Controller implements MqttEventListener {
    */
   reload(): void {
     const config = settingsService.read();
-    logger.info(`Loading configuration: ${JSON.stringify(sanitizeConfigForLogging(config))}`);
+    logger.info(
+      `Loading configuration: ${JSON.stringify(sanitizeConfigForLogging(config))}`,
+    );
 
     this.initializeComponents(config);
     this.setupEventListeners();
