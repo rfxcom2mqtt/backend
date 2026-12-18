@@ -387,6 +387,9 @@ describe("Config Validation", () => {
           username: "admin",
           password: "secret123",
         },
+        frontend: {
+          authToken: "top-secret-token",
+        },
         other: "value",
       };
 
@@ -399,6 +402,9 @@ describe("Config Validation", () => {
           server: "mqtt://localhost",
           username: "***",
           password: "***",
+        },
+        frontend: {
+          authToken: "***",
         },
         other: "value",
       });

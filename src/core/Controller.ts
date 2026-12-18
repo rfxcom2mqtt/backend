@@ -4,6 +4,7 @@ import { getMqttInstance } from "../adapters/mqtt";
 import { getRfxcomInstance } from "../adapters/rfxcom";
 import Server from "../application";
 import { SettingDevice, settingsService } from "../config/settings";
+import { sanitizeConfigForLogging } from "../config/settings/config.validation";
 import { BRIDGE_ACTIONS, DEVICE_TYPES } from "../constants";
 import { logger } from "../utils/logger";
 import utils from "../utils/utils";
@@ -79,7 +80,7 @@ export default class Controller implements MqttEventListener {
    */
   reload(): void {
     const config = settingsService.read();
-    logger.info(`Loading configuration: ${JSON.stringify(config)}`);
+    logger.info(`Loading configuration: ${JSON.stringify(sanitizeConfigForLogging(config))}`);
 
     this.initializeComponents(config);
     this.setupEventListeners();

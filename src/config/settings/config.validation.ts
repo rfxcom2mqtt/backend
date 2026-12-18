@@ -207,6 +207,9 @@ export function sanitizeConfigForLogging(config: any): any {
   if (sanitized.mqtt?.username) {
     sanitized.mqtt.username = "***";
   }
+  if (sanitized.frontend?.authToken) {
+    sanitized.frontend.authToken = "***";
+  }
 
   return sanitized;
 }
