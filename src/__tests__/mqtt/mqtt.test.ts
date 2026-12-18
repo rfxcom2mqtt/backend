@@ -114,6 +114,30 @@ describe("Mqtt", () => {
       );
     });
 
+    it("does not append the port when the server URL already has one", async () => {
+      (settingsService.get as jest.Mock).mockReturnValueOnce({
+        mqtt: {
+          base_topic: "rfxcom",
+          server: "mqtt://10.40.0.111:1883",
+          port: 1883,
+          username: "testuser",
+          password: "testpass",
+          qos: 1,
+          retain: true,
+          client_id: "test-client",
+        },
+      });
+
+      const connectPromise = mqttClient.connect();
+      if (connectCallback) connectCallback();
+
+      await expect(connectPromise).resolves.toBeUndefined();
+      expect(mqtt.connect).toHaveBeenLastCalledWith(
+        "mqtt://10.40.0.111:1883",
+        expect.anything(),
+      );
+    });
+
     it("should reject with MqttConnectionError when connection fails", async () => {
       // Arrange
       const connectPromise = mqttClient.connect();

@@ -62,17 +62,35 @@ export default class Mqtt implements IMqtt {
   async connect(): Promise<void> {
     const connectionConfig = this.buildConnectionConfig();
     const options = this.buildMqttOptions(connectionConfig);
+    const connectionUrl = this.buildConnectionUrl(connectionConfig);
 
-    logger.info(
-      `Connecting to MQTT server at ${connectionConfig.server}:${connectionConfig.port}`,
-    );
+    logger.info(`Connecting to MQTT server at ${connectionUrl}`);
 
     return new Promise((resolve, reject) => {
-      const connectionUrl = `${connectionConfig.server}:${connectionConfig.port}`;
       this.client = mqtt.connect(connectionUrl, options);
 
       this.setupConnectionHandlers(resolve, reject);
     });
+  }
+
+  /**
+   * Builds the MQTT connection URL from the server setting and port.
+   * The port is only appended when the server URL does not already carry one,
+   * otherwise MQTT_SERVER=mqtt://host:1883 would become mqtt://host:1883:1883.
+   * @param config - The connection configuration
+   * @returns The connection URL passed to the MQTT client
+   */
+  private buildConnectionUrl(config: MqttConnectionConfig): string {
+    try {
+      const url = new URL(config.server);
+      if (url.port) {
+        return config.server;
+      }
+      return `${config.server}:${config.port}`;
+    } catch {
+      // Fall back to the previous behaviour for values that are not valid URLs.
+      return `${config.server}:${config.port}`;
+    }
   }
 
   /**
