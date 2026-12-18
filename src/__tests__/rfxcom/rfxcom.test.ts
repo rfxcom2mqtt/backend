@@ -145,6 +145,8 @@ describe("Rfxcom", () => {
       // Act & Assert
       await expect(rfxcom.initialise()).resolves.toBeUndefined();
       expect(mockRfxtrx.initialise).toHaveBeenCalled();
+      // Protocols must not be touched at startup: the device keeps its own config.
+      expect(mockRfxtrx.enableRFXProtocols).not.toHaveBeenCalled();
     });
 
     it("should reject when initialization fails", async () => {

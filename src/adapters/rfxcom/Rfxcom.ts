@@ -211,8 +211,11 @@ export default class Rfxcom implements IRfxcom {
           reject(`Unable to initialise the RFXCOM device: ${error.message}`);
         } else {
           logger.info("RFXCOM device initialised");
-          // Enable protocols after initialization
-          this.enableRFXProtocols();
+          // Do not touch the device protocol configuration: the RFXtrx keeps its
+          // own stored protocols. The receive list is only used to subscribe to
+          // packet events (see subscribeProtocolsEvent). Calling
+          // enableRFXProtocols() here with packet types cleared every protocol on
+          // the device, so it is intentionally not invoked at startup.
           resolve();
         }
       });
