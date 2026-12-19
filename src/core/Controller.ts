@@ -354,6 +354,13 @@ export default class Controller implements MqttEventListener {
       this.setupRfxcomEventHandlers();
       this.scheduleHealthcheck();
 
+      // Publish discovery for all known devices at startup so they appear
+      // in Home Assistant even without an RFXCOM event
+      const config = settingsService.get();
+      if (config?.homeassistant?.discovery) {
+        this.discovery?.homeassistant.publishAllKnownDevicesDiscovery();
+      }
+
       logger.info("Controller started successfully");
     } catch (error) {
       logger.error(
@@ -442,9 +449,6 @@ export default class Controller implements MqttEventListener {
         device: false,
         payload: this.bridgeInfo,
       });
-      // Publish discovery for all known devices so they appear in Home Assistant
-      // even when no RFXCOM event is received (restart, UI control, etc.)
-      this.discovery?.homeassistant.publishAllKnownDevicesDiscovery();
     }
   }
 

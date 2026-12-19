@@ -316,7 +316,7 @@ const defaults: RecursivePartial<Settings> = {
   loglevel: "info",
   healthcheck: {
     enabled: true,
-    cron: "* * * * *",
+    cron: "*/5 * * * *",
   },
   cacheState: {
     enable: true,
