@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.git
+.env
+.env.dev
+*.log
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
