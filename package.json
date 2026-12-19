@@ -3,7 +3,7 @@
     "repository": "https://github.com/rfxcom2mqtt/rfxcom2mqtt",
     "author": "Sguernion<sguernion@github.com>",
     "license": "Apache-2.0",
-    "version": "1.3.2",
+    "version": "1.3.3",
     "description": "RFXCOM to MQTT bridge",
     "main": "src/index.ts",
     "engines": {
