@@ -1,4 +1,5 @@
 import rfxcom from "rfxcom";
+import { SerialPort } from "serialport";
 import { SettingDevice, settingsService } from "../../config/settings";
 import { loggerFactory } from "../../utils/logger";
 import MockRfxcom from "./Mock";
@@ -119,8 +120,21 @@ export default class Rfxcom implements IRfxcom {
 
   constructor() {
     this.debug = this.getConfig().debug ? this.getConfig().debug : false;
+    const serialPort = new SerialPort({
+      path: this.getConfig().usbport,
+      baudRate: 9600,
+      dataBits: 8,
+      stopBits: 1,
+      parity: "none",
+      rtscts: false,
+      xon: false,
+      xoff: false,
+      xany: false,
+      autoOpen: false,
+    });
     this.rfxtrx = new rfxcom.RfxCom(this.getConfig().usbport, {
       debug: this.debug,
+      port: serialPort,
     });
   }
 

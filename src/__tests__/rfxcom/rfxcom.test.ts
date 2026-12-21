@@ -131,6 +131,7 @@ describe("Rfxcom", () => {
       // Assert
       expect(require("rfxcom").RfxCom).toHaveBeenCalledWith("/dev/ttyUSB0", {
         debug: true,
+        port: expect.anything(),
       });
     });
   });
