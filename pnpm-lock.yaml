@@ -12,8 +12,8 @@ importers:
         specifier: 0.2.2-b2
         version: 0.2.2-b2(@mui/system@5.18.0(@emotion/react@11.14.0(@types/react@18.3.33)(react@18.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.33)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.33)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.33)(react@18.3.1))(@popperjs/core@2.11.8)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@rfxcom2mqtt/rfxcom':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.0.1
+        version: 3.0.1
       '@types/express':
         specifier: ^4.17.21
         version: 4.17.25
@@ -886,8 +886,8 @@ packages:
     resolution: {integrity: sha512-Bsf/bu4oSTR7RzhS4ebyeS/k8PrG3zMU+1nkcmIvviw/hrE3DsSgcu0cxCat71Sy4gvroUwP42DNknDt6JvVaA==}
     engines: {node: '>=18'}
 
-  '@rfxcom2mqtt/rfxcom@3.0.0':
-    resolution: {integrity: sha512-+G3ScOgOHYqkpdXRZ4elmP3xGvk3Ikbqj6AZyKzOolxhIYUDc1PKTWDrvPR+71ATVQ+vEGwnpilI9kRPFmBcPA==}
+  '@rfxcom2mqtt/rfxcom@3.0.1':
+    resolution: {integrity: sha512-7Fd8qajbopAOImnUyYVotdsLnr7HLqpIkkzhExPQMEyrlgDjW6pX5jwQa0Vd/uIBjzFxXPM6uqt+hAHPXwB3Qw==}
     engines: {node: '>=22.0.0 <27.0.0'}
     hasBin: true
 
@@ -4783,7 +4783,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@rfxcom2mqtt/rfxcom@3.0.0':
+  '@rfxcom2mqtt/rfxcom@3.0.1':
     dependencies:
       date-format: 4.0.14
       queue: 6.0.2

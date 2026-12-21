@@ -10,3 +10,4 @@ minimumReleaseAgeExclude:
   - react-router-dom@7.18.8
   - react-router@7.18.8
   - ws@8.23.3
+  - '@rfxcom2mqtt/rfxcom@3.0.0 || 3.0.1'

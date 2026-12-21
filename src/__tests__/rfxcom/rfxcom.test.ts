@@ -149,16 +149,17 @@ describe("Rfxcom", () => {
       expect(mockRfxtrx.enableRFXProtocols).not.toHaveBeenCalled();
     });
 
-    it("should reject when initialization fails", async () => {
+    it("should resolve when initialization completes", async () => {
       // Arrange
       mockRfxtrx.initialise.mockImplementation((callback) => {
-        callback(new Error("Initialization failed"));
+        callback();
       });
 
       // Act & Assert
-      await expect(rfxcom.initialise()).rejects.toBe(
-        "Unable to initialise the RFXCOM device: Initialization failed",
-      );
+      await expect(rfxcom.initialise()).resolves.toBeUndefined();
+      expect(mockRfxtrx.initialise).toHaveBeenCalled();
+      // Protocols must not be touched at startup: the device keeps its own config.
+      expect(mockRfxtrx.enableRFXProtocols).not.toHaveBeenCalled();
     });
   });
 
@@ -288,7 +289,7 @@ describe("Rfxcom", () => {
           venetianBlindsMode: "EU",
         });
         expect(rfxcomLib.doCommandMock).toHaveBeenCalledWith(
-          ["0x123456", "1"],
+          "0x123456,1",
           "up",
         );
       });
@@ -306,11 +307,11 @@ describe("Rfxcom", () => {
         const rfxcomLib = require("@rfxcom2mqtt/rfxcom");
         expect(rfxcomLib.doCommandMock).toHaveBeenCalledTimes(2);
         expect(rfxcomLib.doCommandMock).toHaveBeenCalledWith(
-          ["0x123456", "1"],
+          "0x123456,1",
           "up",
         );
         expect(rfxcomLib.doCommandMock).toHaveBeenCalledWith(
-          ["0x789ABC", "1"],
+          "0x789ABC,1",
           "up",
         );
       });

@@ -418,11 +418,12 @@ export default class MockRfxcom implements IRfxcom {
     // Convert type to lowercase for case-insensitive comparison
     const typeLower = type.toLowerCase();
 
-    if (rfxcom.packetNames[typeLower] !== undefined) {
-      if (rfxcom[type] !== undefined) {
+    const rfxcomAny = rfxcom as any;
+    if (rfxcomAny.packetNames[typeLower] !== undefined) {
+      if (rfxcomAny[type] !== undefined) {
         // Use Object.keys to iterate over the object properties
-        Object.keys(rfxcom[type]).forEach(function (subTypeName: string) {
-          if (parseInt(subType) === parseInt(rfxcom[type][subTypeName])) {
+        Object.keys(rfxcomAny[type]).forEach(function (subTypeName: string) {
+          if (parseInt(subType) === parseInt(rfxcomAny[type][subTypeName])) {
             returnValue = subTypeName;
           }
         });

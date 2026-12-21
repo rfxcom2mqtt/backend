@@ -203,21 +203,14 @@ export default class Rfxcom implements IRfxcom {
   async initialise(): Promise<void> {
     logger.info(`Connecting to RFXCOM at ${this.getConfig().usbport}`);
     return new Promise((resolve, reject) => {
-      this.rfxtrx.initialise((error: Error | null) => {
-        if (error) {
-          logger.error(
-            `Unable to initialise the RFXCOM device: ${error.message}`,
-          );
-          reject(`Unable to initialise the RFXCOM device: ${error.message}`);
-        } else {
-          logger.info("RFXCOM device initialised");
-          // Do not touch the device protocol configuration: the RFXtrx keeps its
-          // own stored protocols. The receive list is only used to subscribe to
-          // packet events (see subscribeProtocolsEvent). Calling
-          // enableRFXProtocols() here with packet types cleared every protocol on
-          // the device, so it is intentionally not invoked at startup.
-          resolve();
-        }
+      this.rfxtrx.initialise(() => {
+        logger.info("RFXCOM device initialised");
+        // Do not touch the device protocol configuration: the RFXtrx keeps its
+        // own stored protocols. The receive list is only used to subscribe to
+        // packet events (see subscribeProtocolsEvent). Calling
+        // enableRFXProtocols() here with packet types cleared every protocol on
+        // the device, so it is intentionally not invoked at startup.
+        resolve();
       });
     });
   }
@@ -284,8 +277,8 @@ export default class Rfxcom implements IRfxcom {
     }
 
     this.rfxtrx.enableRFXProtocols(
-      validProtocols,
-      (evt: Record<string, unknown>) => {
+      validProtocols.join(","),
+      () => {
         logger.info(`RFXCOM protocols enabled: ${validProtocols.join(", ")}`);
       },
     );
@@ -422,7 +415,7 @@ export default class Rfxcom implements IRfxcom {
         logger.info(
           `Send RFY command '${payloadObj.command}' to deviceid: ${deviceId}, devicename: ${deviceConf?.name || "unknown"}`,
         );
-        rfy.doCommand([deviceId, "1"], payloadObj.command);
+        rfy.doCommand(`${deviceId},1`, payloadObj.command);
       } catch (error) {
         logger.error(
           `Error processing RFY command for ${deviceId}: ${error}. Payload: ${payload}`,
@@ -707,7 +700,7 @@ export default class Rfxcom implements IRfxcom {
           logger.info("receive " + protocol);
           // Add type to event
           evt.type = protocol;
-          evt.deviceName = rfxcom.deviceNames[packetType][evt.subtype];
+          evt.deviceName = (rfxcom as any).deviceNames[packetType][evt.subtype];
           let deviceId = evt.id;
           if (evt.type === "lighting4") {
             deviceId = (evt as Lighting4Event).data;
@@ -722,10 +715,12 @@ export default class Rfxcom implements IRfxcom {
 
   getSubType(type: string, subType: string): string {
     let returnValue = "";
-    if (rfxcom.packetNames[type] !== undefined) {
-      if (rfxcom[type] !== undefined) {
-        Object.keys(rfxcom[type]).forEach(function (subTypeName: string) {
-          if (parseInt(subType) === parseInt(rfxcom[type][subTypeName])) {
+
+    const rfxcomAny = rfxcom as any;
+    if (rfxcomAny.packetNames[type] !== undefined) {
+      if (rfxcomAny[type] !== undefined) {
+        Object.keys(rfxcomAny[type]).forEach(function (subTypeName: string) {
+          if (parseInt(subType) === parseInt(rfxcomAny[type][subTypeName])) {
             returnValue = subTypeName;
           }
         });

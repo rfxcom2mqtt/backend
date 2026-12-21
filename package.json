@@ -23,7 +23,7 @@
         "node-config-yaml": "^0.1.4",
         "node-cron": "^4.6.0",
         "object-assign-deep": "^0.4.0",
-        "@rfxcom2mqtt/rfxcom": "^3.0.0",
+        "@rfxcom2mqtt/rfxcom": "^3.0.1",
         "rimraf": "^6.1.5",
         "semver": "^7.8.6",
         "serve-static": "^1.13.2",
