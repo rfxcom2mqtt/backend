@@ -1,4 +1,4 @@
-FROM node:26-slim
+FROM node:22-slim
 
 WORKDIR /usr/app
 ENV PATH="/root/.local/share/pnpm/bin:$PATH"

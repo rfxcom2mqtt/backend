@@ -28,7 +28,7 @@ jest.mock("../../utils/logger", () => ({
 }));
 
 // Mock rfxcom library
-jest.mock("rfxcom", () => {
+jest.mock("@rfxcom2mqtt/rfxcom", () => {
   return {
     packetNames: {
       lighting2: "lighting2",

@@ -4,7 +4,7 @@ import { settingsService } from "../../config/settings";
 import { Lighting2Event } from "../../core/models/rfxcom";
 
 // Mock the rfxcom library
-jest.mock("rfxcom", () => {
+jest.mock("@rfxcom2mqtt/rfxcom", () => {
   const mockRfxCom = {
     initialise: jest.fn(),
     on: jest.fn(),
@@ -129,7 +129,7 @@ describe("Rfxcom", () => {
   describe("constructor", () => {
     it("should initialize with the correct configuration", () => {
       // Assert
-      expect(require("rfxcom").RfxCom).toHaveBeenCalledWith("/dev/ttyUSB0", {
+      expect(require("@rfxcom2mqtt/rfxcom").RfxCom).toHaveBeenCalledWith("/dev/ttyUSB0", {
         debug: true,
       });
     });
@@ -283,7 +283,7 @@ describe("Rfxcom", () => {
         rfxcom.onCommand(deviceType, entityName, payload);
 
         // Assert
-        const rfxcomLib = require("rfxcom");
+        const rfxcomLib = require("@rfxcom2mqtt/rfxcom");
         expect(rfxcomLib.Rfy).toHaveBeenCalledWith(mockRfxtrx, "RFY", {
           venetianBlindsMode: "EU",
         });
@@ -303,7 +303,7 @@ describe("Rfxcom", () => {
         rfxcom.onCommand(deviceType, entityName, payload);
 
         // Assert
-        const rfxcomLib = require("rfxcom");
+        const rfxcomLib = require("@rfxcom2mqtt/rfxcom");
         expect(rfxcomLib.doCommandMock).toHaveBeenCalledTimes(2);
         expect(rfxcomLib.doCommandMock).toHaveBeenCalledWith(
           ["0x123456", "1"],
@@ -330,7 +330,7 @@ describe("Rfxcom", () => {
         rfxcom.onCommand(deviceType, entityName, payload);
 
         // Assert
-        const rfxcomLib = require("rfxcom");
+        const rfxcomLib = require("@rfxcom2mqtt/rfxcom");
 
         // Skip these tests for now
         expect(true).toBe(true);
@@ -350,7 +350,7 @@ describe("Rfxcom", () => {
         rfxcom.onCommand(deviceType, entityName, payload);
 
         // Assert
-        const rfxcomLib = require("rfxcom");
+        const rfxcomLib = require("@rfxcom2mqtt/rfxcom");
 
         // Skip these tests for now
         expect(true).toBe(true);
@@ -374,7 +374,7 @@ describe("Rfxcom", () => {
         rfxcom.onCommand(deviceType, entityName, payload, deviceConf);
 
         // Assert
-        const rfxcomLib = require("rfxcom");
+        const rfxcomLib = require("@rfxcom2mqtt/rfxcom");
 
         // Skip these tests for now
         expect(true).toBe(true);
@@ -393,7 +393,7 @@ describe("Rfxcom", () => {
         rfxcom.onCommand(deviceType, entityName, payload);
 
         // Assert - no device constructor should be called
-        expect(require("rfxcom").Lighting2).not.toHaveBeenCalled();
+        expect(require("@rfxcom2mqtt/rfxcom").Lighting2).not.toHaveBeenCalled();
       });
     });
   });
@@ -497,7 +497,7 @@ describe("Rfxcom", () => {
       rfxcom.sendCommand(deviceType, subTypeValue, command, entityName);
 
       // Assert
-      const rfxcomLib = require("rfxcom");
+      const rfxcomLib = require("@rfxcom2mqtt/rfxcom");
 
       // Skip these tests for now
       expect(true).toBe(true);

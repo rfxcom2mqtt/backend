@@ -1,4 +1,4 @@
-import rfxcom from "rfxcom";
+import rfxcom from "@rfxcom2mqtt/rfxcom";
 import { loggerFactory } from "../../utils/logger";
 
 import {
